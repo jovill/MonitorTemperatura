@@ -2,3 +2,7 @@ bin/
 obj/
 .vs/
 *.user
+
+# Certificados de assinatura: nunca versionar
+*.pfx
+*.p12
