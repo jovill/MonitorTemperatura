@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Instalador MSI do Monitor de Temperatura (WiX Toolset 5)
+
+  Instala:
+    - o aplicativo em C:\Program Files\MonitorTemperatura
+    - atalhos no Menu Iniciar e na Área de Trabalho
+    - o driver PawnIO (somente se ainda não estiver instalado)
+    - o início automático minimizado (tarefa agendada) - desligue com INICIO_AUTOMATICO=0
+
+  Instalação silenciosa:
+    msiexec /i MonitorTemperatura_Setup.msi /qn
+    msiexec /i MonitorTemperatura_Setup.msi /qn INICIO_AUTOMATICO=0
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="Monitor de Temperatura (CPU e GPU)"
+           Manufacturer="Monitor de Temperatura"
+           Version="!(bind.FileVersion.MonitorExe)"
+           UpgradeCode="332A85E1-92BB-4F39-B94C-A96D33C3EEA2"
+           Language="1046"
+           Scope="perMachine">
+
+    <SummaryInformation Description="Monitor de Temperatura (CPU e GPU)" Manufacturer="Monitor de Temperatura" />
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="Uma versão mais nova do Monitor de Temperatura já está instalada." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Ícone em "Aplicativos instalados" -->
+    <Icon Id="AppIcon" SourceFile="..\src\MonitorTemperatura\MonitorTemperatura.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <!-- Opções -->
+    <Property Id="INICIO_AUTOMATICO" Value="1" />
+
+    <!-- O driver PawnIO já está instalado? -->
+    <Property Id="PAWNIO_INSTALADO">
+      <RegistrySearch Root="HKLM" Key="SYSTEM\CurrentControlSet\Services\PawnIO" Name="ImagePath" Type="raw" Bitness="always64" />
+    </Property>
+
+    <!-- Pastas -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="MonitorTemperatura">
+        <Directory Id="DRIVERFOLDER" Name="driver" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Principal" Title="Monitor de Temperatura" Level="1">
+      <ComponentGroupRef Id="Aplicativo" />
+    </Feature>
+
+    <ComponentGroup Id="Aplicativo" Directory="INSTALLFOLDER">
+      <Component Id="cmpExe">
+        <File Id="MonitorExe" Source="$(var.MonitorTemperatura.TargetDir)MonitorTemperatura.exe" KeyPath="yes">
+          <Shortcut Id="AtalhoMenu" Directory="ProgramMenuFolder" Name="Monitor de Temperatura"
+                    Description="Temperatura da CPU e da placa de vídeo" WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Id="AtalhoDesktop" Directory="DesktopFolder" Name="Monitor de Temperatura"
+                    Description="Temperatura da CPU e da placa de vídeo" WorkingDirectory="INSTALLFOLDER" />
+        </File>
+      </Component>
+      <Component Id="cmpExeConfig">
+        <File Source="$(var.MonitorTemperatura.TargetDir)MonitorTemperatura.exe.config" KeyPath="yes" />
+      </Component>
+
+      <!-- Biblioteca de sensores e dependências -->
+      <Files Include="$(var.MonitorTemperatura.TargetDir)*.dll" />
+
+      <Component Id="cmpPawnIO" Directory="DRIVERFOLDER">
+        <File Id="PawnIOSetup" Source="redist\PawnIO_setup.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Ações executadas pelo instalador (como SYSTEM, com privilégio total) -->
+    <CustomAction Id="EncerrarApp" FileRef="MonitorExe" ExeCommand="--encerrar"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="RemoverTarefa" FileRef="MonitorExe" ExeCommand="--remover-tarefa"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="InstalarDriver" FileRef="PawnIOSetup" ExeCommand="-install -silent"
+                  Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="CriarTarefa" FileRef="MonitorExe" ExeCommand="--instalar-tarefa"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="EncerrarApp" Before="RemoveFiles" Condition="Installed" />
+      <Custom Action="RemoverTarefa" After="EncerrarApp" Condition="REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="InstalarDriver" After="InstallFiles" Condition="NOT REMOVE AND NOT PAWNIO_INSTALADO" />
+      <Custom Action="CriarTarefa" After="InstalarDriver" Condition="NOT REMOVE AND INICIO_AUTOMATICO=&quot;1&quot;" />
+    </InstallExecuteSequence>
+
+    <!-- Telas: boas-vindas, licença, pasta de destino, instalar, concluir (com "Abrir agora") -->
+    <WixVariable Id="WixUILicenseRtf" Value="Licenca.rtf" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Abrir o Monitor de Temperatura agora" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#MonitorExe]" />
+    <CustomAction Id="AbrirApp" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixShellExec" Impersonate="yes" />
+
+    <UI>
+      <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="AbrirApp"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" />
+    </UI>
+
+  </Package>
+</Wix>

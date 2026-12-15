@@ -1,0 +1,28 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <PropertyGroup>
+    <!-- Gera bin\<Configuração>\pt-BR\MonitorTemperatura_Setup.msi -->
+    <OutputName>MonitorTemperatura_Setup</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <Cultures>pt-BR</Cultures>
+    <!-- ICE43/ICE57: falsos positivos em instalação por máquina (atalhos nas pastas públicas). ICE61: esperado com AllowSameVersionUpgrades -->
+    <SuppressIces>ICE43;ICE57;ICE61</SuppressIces>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Telas do instalador (em português) e ações auxiliares -->
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Compila o aplicativo antes e expõe $(var.MonitorTemperatura.TargetDir) -->
+    <ProjectReference Include="..\src\MonitorTemperatura\MonitorTemperatura.csproj" />
+  </ItemGroup>
+
+  <!-- Assinatura digital do MSI (mesma regra do .exe: só com MONITOR_CERT_THUMBPRINT definida) -->
+  <Target Name="AssinarMsi" AfterTargets="Build" Condition="'$(MONITOR_CERT_THUMBPRINT)' != '' And '$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\tools\assinar.ps1&quot; -Arquivo &quot;$(TargetPath)&quot; -Thumbprint $(MONITOR_CERT_THUMBPRINT)" />
+  </Target>
+
+</Project>

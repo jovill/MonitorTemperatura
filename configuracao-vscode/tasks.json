@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar app (Debug)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/src/MonitorTemperatura/MonitorTemperatura.csproj", "-c", "Debug"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Executar app (Debug)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", "start", "", "${workspaceFolder}\\src\\MonitorTemperatura\\bin\\Debug\\net48\\MonitorTemperatura.exe"],
+      "dependsOn": "Compilar app (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Gerar instalador MSI (Release)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/installer/MonitorTemperatura.Instalador.wixproj", "-c", "Release"],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "Abrir pasta do instalador",
+      "type": "process",
+      "command": "explorer.exe",
+      "args": ["${workspaceFolder}\\installer\\bin\\Release"],
+      "problemMatcher": []
+    }
+  ]
+}

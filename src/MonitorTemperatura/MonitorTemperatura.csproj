@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>MonitorTemperatura</RootNamespace>
+    <AssemblyName>MonitorTemperatura</AssemblyName>
+    <ApplicationIcon>MonitorTemperatura.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- x64: o pacote da LibreHardwareMonitorLib traz a DLL por arquitetura (runtimes\win-x64) -->
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+
+    <!-- Versão: altere aqui e no instalador (Package.wxs usa a versão do .exe) -->
+    <Version>2.1.0</Version>
+    <Product>Monitor de Temperatura</Product>
+    <Title>Monitor de Temperatura (CPU e GPU)</Title>
+    <Description>Monitora a temperatura da CPU e da placa de vídeo em tempo real.</Description>
+    <Company>Monitor de Temperatura</Company>
+    <Copyright>2026</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Leitura dos sensores (CPU, GPU) - licença MPL 2.0 -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Gráfico (vem no .NET Framework) -->
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+  </ItemGroup>
+
+  <!--
+    Assinatura digital do .exe (antes de entrar no MSI).
+    Só roda se a variável de ambiente MONITOR_CERT_THUMBPRINT estiver definida (ver tools\assinar.ps1).
+  -->
+  <Target Name="AssinarExe" AfterTargets="Build" Condition="'$(MONITOR_CERT_THUMBPRINT)' != '' And '$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\..\tools\assinar.ps1&quot; -Arquivo &quot;$(TargetPath)&quot; -Thumbprint $(MONITOR_CERT_THUMBPRINT)" />
+  </Target>
+
+</Project>

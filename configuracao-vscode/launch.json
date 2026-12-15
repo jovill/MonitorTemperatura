@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Depurar Monitor de Temperatura",
+      "type": "clr",
+      "request": "launch",
+      "preLaunchTask": "Compilar app (Debug)",
+      "program": "${workspaceFolder}/src/MonitorTemperatura/bin/Debug/net48/MonitorTemperatura.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/MonitorTemperatura/bin/Debug/net48",
+      "stopAtEntry": false
+    }
+  ]
+}
