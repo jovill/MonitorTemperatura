@@ -18,13 +18,25 @@
     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
 
     <!-- Versão: altere aqui e no instalador (Package.wxs usa a versão do .exe) -->
-    <Version>2.1.0</Version>
+    <Version>2.2.0</Version>
     <Product>Monitor de Temperatura</Product>
     <Title>Monitor de Temperatura (CPU e GPU)</Title>
-    <Description>Monitora a temperatura da CPU e da placa de vídeo em tempo real.</Description>
-    <Company>Monitor de Temperatura</Company>
-    <Copyright>2026</Copyright>
+    <Description>Monitora em tempo real a temperatura de processadores, placas de vídeo, placa-mãe e discos.</Description>
+    <Company>João Felipe Campos Villar</Company>
+    <Authors>João Felipe Campos Villar</Authors>
+    <Copyright>© 2026 João Felipe Campos Villar</Copyright>
   </PropertyGroup>
+
+  <!--
+    Dados da tela "Sobre" (menu Ajuda > Sobre). Ficam gravados no .exe e são lidos pela classe InfoApp (SobreForm.cs).
+    DataCompilacao é preenchida automaticamente a cada compilação.
+  -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Desenvolvedor" Value="João Felipe Campos Villar" />
+    <AssemblyMetadata Include="GitHubPerfil" Value="https://github.com/jovill" />
+    <AssemblyMetadata Include="GitHubProjeto" Value="https://github.com/jovill/MonitorTemperatura" />
+    <AssemblyMetadata Include="DataCompilacao" Value="$([System.DateTime]::Now.ToString('yyyy-MM-dd HH:mm'))" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Leitura dos sensores (CPU, GPU) - licença MPL 2.0 -->

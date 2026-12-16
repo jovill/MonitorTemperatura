@@ -142,6 +142,17 @@ namespace MonitorTemperatura
             // A ordem importa para o Dock: o último adicionado é encaixado primeiro (em cima)
             Controls.AddRange(new Control[] { _tabela, _grafico, opcoes, _tblSecundarios, _tblPrincipais, barra });
 
+            // --- Menu (adicionado por último para ficar no topo da janela) ---
+            var menu = new MenuStrip { BackColor = Color.White };
+            var mnuAjuda = new ToolStripMenuItem("A&juda");
+            mnuAjuda.DropDownItems.Add("Página do projeto no &GitHub", null, (s, e) => InfoApp.AbrirLink(InfoApp.GitHubProjeto));
+            mnuAjuda.DropDownItems.Add("&Baixar a versão mais recente", null, (s, e) => InfoApp.AbrirLink(InfoApp.GitHubProjeto + "/releases/latest"));
+            mnuAjuda.DropDownItems.Add(new ToolStripSeparator());
+            mnuAjuda.DropDownItems.Add("&Sobre o Monitor de Temperatura...", null, (s, e) => MostrarSobre());
+            menu.Items.Add(mnuAjuda);
+            MainMenuStrip = menu;
+            Controls.Add(menu);
+
             // --- Eventos ---
             _cmbIntervalo.SelectedIndexChanged += (s, e) =>
             {
@@ -214,6 +225,16 @@ namespace MonitorTemperatura
                 leitura.Momento, leitura.Dispositivos.Count, leitura.Temperaturas.Count, _cfg.IntervaloSeg);
         }
 
+        /// <summary>Abre a janela "Sobre" (menu Ajuda e menu do ícone da bandeja).</summary>
+        public void MostrarSobre()
+        {
+            using (var sobre = new SobreForm())
+            {
+                sobre.TopMost = TopMost;
+                if (Visible) sobre.ShowDialog(this);
+                else { sobre.StartPosition = FormStartPosition.CenterScreen; sobre.ShowDialog(); }
+            }
+        }
         public void MostrarStatus(string texto)
         {
             _status.Text = texto;

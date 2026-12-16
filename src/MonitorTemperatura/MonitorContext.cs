@@ -43,6 +43,7 @@ namespace MonitorTemperatura
             var menu = new ContextMenuStrip();
             menu.Items.Add("Abrir", null, (s, e) => MostrarJanela());
             menu.Items.Add("Pasta de históricos (CSV)", null, (s, e) => AbrirPastaHistorico());
+            menu.Items.Add("Sobre...", null, (s, e) => _janela.MostrarSobre());
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("Sair", null, (s, e) => ExitThread());
 

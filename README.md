@@ -1,10 +1,27 @@
 # Monitor de Temperatura
 
+[![Última versão](https://img.shields.io/github/v/release/jovill/MonitorTemperatura?label=vers%C3%A3o)](https://github.com/jovill/MonitorTemperatura/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/jovill/MonitorTemperatura/total?label=downloads)](https://github.com/jovill/MonitorTemperatura/releases)
+
 Aplicativo para Windows que mostra em tempo real a temperatura do **processador**, da
 **placa de vídeo**, da **placa-mãe** e dos **discos**, com gráfico, alertas, histórico em CSV
 e ícone dinâmico ao lado do relógio.
 
-Versão atual: **2.1.0**
+Versão atual: **2.2.0**
+
+## ⬇️ Download
+
+**[Baixar o instalador mais recente (MonitorTemperatura_Setup.msi)](https://github.com/jovill/MonitorTemperatura/releases/latest/download/MonitorTemperatura_Setup.msi)**
+
+O link acima sempre baixa a última versão publicada. As versões anteriores e as notas de cada
+uma estão na página de [Releases](https://github.com/jovill/MonitorTemperatura/releases).
+
+1. Baixe o .msi e dê dois cliques. Ele já inclui a biblioteca de sensores e o driver PawnIO.
+2. Se o Windows mostrar o aviso do SmartScreen, clique em **Mais informações** e depois em
+   **Executar assim mesmo** (o instalador ainda não tem assinatura digital).
+3. Instalação silenciosa: `msiexec /i MonitorTemperatura_Setup.msi /qn`
+
+Requisitos: Windows 10/11 ou Windows Server 2019+, x64, com .NET Framework 4.8 (já vem no Windows).
 
 ## Funcionalidades
 
@@ -14,6 +31,7 @@ Versão atual: **2.1.0**
 - Ícone na bandeja que mostra a temperatura e muda de cor
 - Histórico diário em CSV (opcional)
 - Início automático com o Windows, já minimizado na bandeja
+- Menu **Ajuda > Sobre** com versão, data, desenvolvedor, links do GitHub e bibliotecas utilizadas
 - Instalador MSI em português, com instalação silenciosa e assinatura digital opcional
 
 ## Tecnologias
