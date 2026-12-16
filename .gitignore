@@ -6,3 +6,6 @@ obj/
 # Certificados de assinatura: nunca versionar
 *.pfx
 *.p12
+
+# Arquivos temporários do Word/Excel (documento aberto)
+~$*
