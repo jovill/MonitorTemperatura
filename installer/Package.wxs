@@ -35,9 +35,12 @@
     <!-- Opções -->
     <Property Id="INICIO_AUTOMATICO" Value="1" />
 
-    <!-- O driver PawnIO já está instalado? -->
+    <!--
+      O driver PawnIO já está instalado? Procura a entrada em "Aplicativos instalados", que some quando ele é
+      desinstalado. A chave do serviço (Services\PawnIO) não serve: pode sobrar depois da desinstalação.
+    -->
     <Property Id="PAWNIO_INSTALADO">
-      <RegistrySearch Root="HKLM" Key="SYSTEM\CurrentControlSet\Services\PawnIO" Name="ImagePath" Type="raw" Bitness="always64" />
+      <RegistrySearch Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO" Name="DisplayName" Type="raw" Bitness="always64" />
     </Property>
 
     <!-- Pastas -->

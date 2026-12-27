@@ -18,7 +18,7 @@
     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
 
     <!-- Versão: altere aqui e no instalador (Package.wxs usa a versão do .exe) -->
-    <Version>2.2.0</Version>
+    <Version>2.2.1</Version>
     <Product>Monitor de Temperatura</Product>
     <Title>Monitor de Temperatura (CPU e GPU)</Title>
     <Description>Monitora em tempo real a temperatura de processadores, placas de vídeo, placa-mãe e discos.</Description>

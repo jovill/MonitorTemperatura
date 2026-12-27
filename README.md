@@ -166,7 +166,7 @@ e nunca devem ser versionados.
 - Sem início automático: `msiexec /i MonitorTemperatura_Setup.msi /qn INICIO_AUTOMATICO=0`
 - Desinstalar: "Aplicativos instalados" ou `msiexec /x MonitorTemperatura_Setup.msi /qn`
 
-O driver PawnIO é instalado só se ainda não existir e é mantido na desinstalação
+O driver PawnIO é instalado só se ainda não existir (inclusive se tiver sido removido antes) e é mantido na desinstalação
 (outros programas de hardware podem usá-lo).
 
 ## Documentação
